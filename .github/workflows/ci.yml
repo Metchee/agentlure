@@ -69,3 +69,31 @@ jobs:
           echo "$report" | jq -e '.canary_hits == 1 and .by_class["ai-agent"] == 1'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/admin/)" = 401
           docker logs lure
+
+  commits:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check commit messages
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          # First push, or a base that is not in this history: check every commit.
+          if [ -n "${BASE:-}" ] && git cat-file -e "$BASE^{commit}" 2> /dev/null; then
+            range="$BASE..$HEAD"
+          else
+            range="$HEAD"
+          fi
+          pattern='^[0-9a-f]+ (feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+          bad=$(git log --no-merges --format='%h %s' "$range" | grep -Ev "$pattern" || true)
+          if [ -n "$bad" ]; then
+            echo "::error::These commits do not follow Conventional Commits (see CONTRIBUTING.md):"
+            echo "$bad"
+            exit 1
+          fi
+          echo "$(git log --no-merges --format=%h "$range" | wc -l) commit(s) checked."
