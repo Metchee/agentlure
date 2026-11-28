@@ -1,0 +1,36 @@
+# Production-style deployment: Caddy terminates TLS (automatic Let's Encrypt
+# certificates) and forwards to agentlure, which trusts its X-Forwarded-For.
+#
+#   export DOMAIN=docs.example.com
+#   export AGENTLURE_ADMIN_TOKEN=$(openssl rand -hex 24)
+#   docker compose -f deploy/compose.yaml up -d
+services:
+  agentlure:
+    image: ghcr.io/metchee/agentlure:latest
+    restart: unless-stopped
+    environment:
+      AGENTLURE_ADMIN_TOKEN: ${AGENTLURE_ADMIN_TOKEN:?set AGENTLURE_ADMIN_TOKEN}
+      AGENTLURE_PUBLIC_URL: https://${DOMAIN:?set DOMAIN}
+      AGENTLURE_SITE_NAME: ${AGENTLURE_SITE_NAME:-Acme Orbit}
+      AGENTLURE_PUBLIC_STATS: ${AGENTLURE_PUBLIC_STATS:-false}
+      AGENTLURE_TRUST_PROXY: "true"
+    volumes:
+      - agentlure-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    command: caddy reverse-proxy --from ${DOMAIN} --to agentlure:8080
+    volumes:
+      - caddy-data:/data
+    depends_on: [agentlure]
+
+volumes:
+  agentlure-data:
+  caddy-data:

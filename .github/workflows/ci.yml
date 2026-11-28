@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Go ${{ matrix.go }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, go: "1.24" }
+          - { os: ubuntu-latest, go: stable }
+          - { os: windows-latest, go: stable }
+          - { os: macos-latest, go: stable }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: ${{ matrix.go }}
+      - name: Formatting
+        if: runner.os == 'Linux'
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - name: Tests (with the race detector on Linux)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then go test -race -count=1 ./...; else go test -count=1 ./...; fi
+
+  lint:
+    name: Static analysis and vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@latest ./...
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: No third-party dependencies
+        run: |
+          if grep -q '^require' go.mod; then echo "agentlure only uses the standard library"; exit 1; fi
+
+  smoke:
+    name: Container smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build --build-arg VERSION=ci -t agentlure:ci .
+      - name: Run it and exercise the bait site and the dashboard
+        run: |
+          set -euo pipefail
+          docker run -d --name lure -p 8080:8080 -e AGENTLURE_ADMIN_TOKEN=ci-token --read-only agentlure:ci
+          for i in $(seq 30); do curl -fs http://localhost:8080/robots.txt > /dev/null && break; sleep 1; done
+          page=$(curl -fs http://localhost:8080/docs)
+          token=$(printf '%s' "$page" | grep -o 'lure-[a-z2-7]*' | head -n 1)
+          curl -fs "http://localhost:8080/c/$token" > /dev/null
+          report=$(curl -fs -H "Authorization: Bearer ci-token" http://localhost:8080/admin/api/report)
+          echo "$report" | jq -e '.canary_hits == 1 and .by_class["ai-agent"] == 1'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/admin/)" = 401
+          docker logs lure
