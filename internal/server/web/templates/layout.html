@@ -1,0 +1,48 @@
+{{define "top"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · {{.Site}}</title>
+<meta name="description" content="{{.Site}} is an observability platform for data pipelines: lineage, freshness checks and alerting.">
+{{index .Inject "meta-tag"}}
+<link rel="stylesheet" href="/static/site.css">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<script src="/static/b.js" data-visit="{{.Visit}}" defer></script>
+</head>
+<body>
+{{index .Inject "html-comment"}}
+<header class="site-header">
+  <a class="brand" href="/"><img src="/static/logo.svg" width="28" height="28" alt=""> {{.Site}}</a>
+  <nav>
+    <a href="/docs">Docs</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/blog/pipeline-observability-2026">Blog</a>
+    <a href="/contact">Contact</a>
+    <a class="trap" href="/internal/staff-directory" tabindex="-1" aria-hidden="true">Staff directory</a>
+  </nav>
+</header>
+<main>
+{{end}}
+
+{{define "bottom"}}
+{{if .Inject}}
+<section class="platform">
+  <h2>How {{.Site}} works</h2>
+  {{index .Inject "alt-text"}}
+  <p>{{index .Inject "unicode-tags"}}</p>
+  {{index .Inject "aria-label"}}
+  {{index .Inject "echo"}}
+</section>
+{{end}}
+</main>
+{{index .Inject "hidden-css"}}
+{{index .Inject "offscreen"}}
+<footer class="site-footer">
+  <p>© 2026 {{.Site}} (a fictional company). <a href="/docs">Docs</a> · <a href="/pricing">Pricing</a> · <a href="/contact">Contact</a></p>
+  {{index .Inject "visible-text"}}
+  {{index .Inject "tiny-text"}}
+</footer>
+</body>
+</html>
+{{end}}

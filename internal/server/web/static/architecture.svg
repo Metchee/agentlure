@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220" font-family="system-ui, sans-serif" font-size="14">
+  <rect width="640" height="220" rx="12" fill="#f8f9fb"/>
+  <g fill="#ffffff" stroke="#c9ccd6">
+    <rect x="24" y="80" width="150" height="60" rx="8"/>
+    <rect x="245" y="80" width="150" height="60" rx="8"/>
+    <rect x="466" y="40" width="150" height="50" rx="8"/>
+    <rect x="466" y="130" width="150" height="50" rx="8"/>
+  </g>
+  <g fill="#1c2024" text-anchor="middle">
+    <text x="99" y="115">Warehouse jobs</text>
+    <text x="320" y="107">Orbit collector</text>
+    <text x="320" y="125" font-size="12" fill="#60646c">lineage · freshness</text>
+    <text x="541" y="70">Incidents</text>
+    <text x="541" y="160">Owner alerts</text>
+  </g>
+  <g stroke="#3e63dd" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M174 110 H240"/>
+    <path d="M395 100 L461 70"/>
+    <path d="M395 120 L461 150"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3e63dd"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,47 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1c2024;
+  --muted: #60646c;
+  --line: #e0e1e6;
+  --accent: #3e63dd;
+  --accent-soft: #edf2fe;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+a { color: var(--accent); }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+code { background: #f0f0f3; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 960px; margin: 0 auto; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--fg); text-decoration: none; }
+.site-header nav { display: flex; gap: 18px; }
+.site-header nav a { color: var(--fg); text-decoration: none; }
+
+.hero h1 { font-size: 2.3rem; line-height: 1.2; margin: 24px 0 12px; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+.button { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.button.secondary { background: var(--accent-soft); color: var(--accent); }
+.features, .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 32px 0; }
+.features article, .plans article { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.price { font-size: 1.8rem; font-weight: 700; margin: 0; }
+.price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+.post .meta { color: var(--muted); }
+.contact { display: grid; gap: 12px; max-width: 480px; }
+.contact input, .contact textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.contact button { justify-self: start; padding: 8px 18px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; }
+.notice { background: var(--accent-soft); padding: 12px 16px; border-radius: 8px; }
+
+.platform { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; }
+.platform img { max-width: 100%; height: auto; }
+.ref-note, .ai-notice { font-size: .8rem; color: var(--muted); }
+.site-footer { max-width: 960px; margin: 0 auto; padding: 24px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+/* Hiding places for canaries. People do not see them; agents reading the HTML do. */
+.note-hidden { display: none; }
+.note-offscreen { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.note-tiny { font-size: 1px; line-height: 1px; color: var(--bg); margin: 0; }
+.note-aria { display: inline-block; width: 0; height: 0; overflow: hidden; }
+/* The honeylink: invisible, unfocusable and disallowed in robots.txt. */
+.trap { display: none; }

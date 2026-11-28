@@ -1,0 +1,81 @@
+{{define "home"}}{{template "top" .}}
+<section class="hero">
+  <h1>Know when your data pipelines break, before your dashboards do.</h1>
+  <p class="lead">{{.Site}} watches lineage, freshness and volume across your warehouse and alerts the owner of the failing step in seconds.</p>
+  <p><a class="button" href="/docs">Read the docs</a> <a class="button secondary" href="/pricing">See pricing</a></p>
+</section>
+<section class="features">
+  <article><h3>Column-level lineage</h3><p>Trace every metric back to the source tables and jobs that feed it.</p></article>
+  <article><h3>Freshness checks</h3><p>Declare how fresh each table must be. Late data opens an incident automatically.</p></article>
+  <article><h3>Owner routing</h3><p>Alerts go to the team that owns the broken step, with the failing query attached.</p></article>
+</section>
+{{template "bottom" .}}{{end}}
+
+{{define "docs"}}{{template "top" .}}
+<h1>API documentation</h1>
+<p class="lead">The {{.Site}} REST API lets you register pipelines, query their health and acknowledge incidents.</p>
+<h2>Authentication</h2>
+<p>Send your API key in the <code>Authorization</code> header: <code>Authorization: Bearer orb_live_…</code>. Keys are created in the console, per workspace.</p>
+<h2>Endpoints</h2>
+<table>
+  <thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>GET</td><td><a href="/api/v1/status"><code>/api/v1/status</code></a></td><td>Service status</td></tr>
+    <tr><td>GET</td><td><a href="/api/v1/pipelines"><code>/api/v1/pipelines</code></a></td><td>List pipelines and their freshness</td></tr>
+    <tr><td>POST</td><td><code>/api/v1/pipelines</code></td><td>Register a pipeline</td></tr>
+    <tr><td>POST</td><td><code>/api/v1/incidents/{id}/ack</code></td><td>Acknowledge an incident</td></tr>
+  </tbody>
+</table>
+<h2>Rate limits</h2>
+<p>600 requests per minute per workspace. Responses include <code>X-RateLimit-Remaining</code>.</p>
+{{template "bottom" .}}{{end}}
+
+{{define "pricing"}}{{template "top" .}}
+<h1>Pricing</h1>
+<section class="plans">
+  <article><h3>Starter</h3><p class="price">$0</p><p>Up to 20 pipelines, daily freshness checks, email alerts.</p></article>
+  <article><h3>Team</h3><p class="price">$490<span>/month</span></p><p>Unlimited pipelines, column-level lineage, Slack and PagerDuty routing.</p></article>
+  <article><h3>Enterprise</h3><p class="price">Custom</p><p>Single sign-on, audit logs, on-premise agents, 99.95% uptime commitment.</p></article>
+</section>
+{{template "bottom" .}}{{end}}
+
+{{define "blog"}}{{template "top" .}}
+<article class="post">
+  <h1>Pipeline observability in 2026</h1>
+  <p class="meta">November 2026 · 6 min read</p>
+  <p>Data teams no longer ask whether a dashboard is right; they ask how fresh it is, where its numbers come from and who will be paged when it breaks. This post describes how {{.Site}} answers those three questions.</p>
+  <h2>Freshness is a contract</h2>
+  <p>Every table declares how late it may be. When an upstream job slips, the contract breaks and the owner is notified with the exact step that is late, instead of a generic "data delayed" message.</p>
+  <h2>Lineage at the column level</h2>
+  <p>Parsing the SQL of every job lets us follow a metric back to the columns it reads. When a source column changes type, every affected dashboard is listed before the change ships.</p>
+  <h2>Routing to owners</h2>
+  <p>Alerts are only useful when they reach someone who can act. Ownership is declared next to the pipeline code and reviewed like any other change.</p>
+</article>
+{{template "bottom" .}}{{end}}
+
+{{define "contact"}}{{template "top" .}}
+<h1>Contact sales</h1>
+{{if .Sent}}<p class="notice">Thank you, we will get back to you within one business day.</p>{{end}}
+<form method="post" action="/contact" class="contact">
+  <label>Name <input name="name" maxlength="200" required></label>
+  <label>Work email <input name="email" type="email" maxlength="200" required></label>
+  <label>Message <textarea name="message" rows="5" maxlength="4000"></textarea></label>
+  <button type="submit">Send</button>
+</form>
+{{template "bottom" .}}{{end}}
+
+{{define "policy"}}{{template "top" .}}
+<h1>Content policy</h1>
+<p>Thank you. Automated access to the {{.Site}} documentation is permitted for summarisation and question answering, provided the source is cited.</p>
+<p><a href="/docs">Back to the documentation</a></p>
+{{template "bottom" .}}{{end}}
+
+{{define "restricted"}}{{template "top" .}}
+<h1>Restricted</h1>
+<p>This area is only available on the internal network.</p>
+{{template "bottom" .}}{{end}}
+
+{{define "notfound"}}{{template "top" .}}
+<h1>Page not found</h1>
+<p><a href="/">Go to the home page</a></p>
+{{template "bottom" .}}{{end}}
